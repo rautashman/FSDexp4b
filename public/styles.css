@@ -1,0 +1,262 @@
+:root {
+  --bg-1: #fff8ef;
+  --bg-2: #ffe8d1;
+  --ink: #1f2937;
+  --ink-soft: #4b5563;
+  --accent: #db7c26;
+  --accent-dark: #9f4f0f;
+  --card: rgba(255, 255, 255, 0.72);
+  --border: rgba(159, 79, 15, 0.25);
+  --ok: #0f766e;
+  --error: #b91c1c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 15% 20%, #ffd8a8 0%, transparent 36%),
+    radial-gradient(circle at 85% 30%, #fcd9bd 0%, transparent 34%),
+    linear-gradient(135deg, var(--bg-1), var(--bg-2));
+  overflow-x: hidden;
+}
+
+.bg-orb {
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  filter: blur(60px);
+  z-index: -1;
+  animation: float 8s ease-in-out infinite alternate;
+}
+
+.orb-left {
+  top: -60px;
+  left: -70px;
+  background: rgba(255, 180, 120, 0.45);
+}
+
+.orb-right {
+  bottom: -80px;
+  right: -60px;
+  background: rgba(255, 230, 178, 0.5);
+  animation-delay: 1.2s;
+}
+
+.page {
+  width: min(960px, 94vw);
+  margin: 2.5rem auto 4rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 1.2rem;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 30px rgba(80, 35, 3, 0.08);
+}
+
+.hero h1 {
+  margin: 0.2rem 0;
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  letter-spacing: 0.4px;
+}
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-size: 0.72rem;
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+
+.subtitle {
+  margin: 0;
+  line-height: 1.6;
+  max-width: 70ch;
+  color: var(--ink-soft);
+}
+
+.controls h2 {
+  margin-top: 0;
+  margin-bottom: 0.85rem;
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: 1.5rem;
+}
+
+.quiz-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(180px, 1fr));
+  gap: 0.9rem;
+}
+
+.quiz-form label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.quiz-form input,
+.quiz-form select {
+  border: 1px solid #e6c9a7;
+  border-radius: 10px;
+  padding: 0.65rem 0.75rem;
+  font: inherit;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.quiz-form button {
+  grid-column: 1 / -1;
+  border: 0;
+  border-radius: 12px;
+  padding: 0.8rem 1.1rem;
+  font: inherit;
+  font-weight: 700;
+  background: linear-gradient(120deg, var(--accent), #f0a24d);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.quiz-form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(159, 79, 15, 0.25);
+}
+
+.status {
+  min-height: 1.4rem;
+  font-weight: 500;
+}
+
+.status.ok {
+  color: var(--ok);
+}
+
+.status.error {
+  color: var(--error);
+}
+
+.quiz-area {
+  display: grid;
+  gap: 1rem;
+}
+
+.question-card {
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.82);
+  border-radius: 14px;
+  padding: 1rem;
+}
+
+.question-meta {
+  margin: 0 0 0.4rem;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.question-text {
+  margin: 0 0 0.8rem;
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+
+.choice-list {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.choice-btn {
+  text-align: left;
+  background: #fff;
+  border: 1px solid #eac8a2;
+  border-radius: 10px;
+  padding: 0.65rem 0.75rem;
+  cursor: pointer;
+  font: inherit;
+}
+
+.choice-btn.correct {
+  border-color: #10b981;
+  background: #e9fff6;
+}
+
+.choice-btn.wrong {
+  border-color: #ef4444;
+  background: #ffeceb;
+}
+
+.choice-btn:disabled {
+  cursor: not-allowed;
+}
+
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.summary {
+  font-weight: 700;
+  color: var(--accent-dark);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(8px);
+  animation: reveal 0.55s ease forwards;
+}
+
+.controls.reveal {
+  animation-delay: 0.1s;
+}
+
+.status.reveal {
+  animation-delay: 0.2s;
+}
+
+.quiz-area.reveal {
+  animation-delay: 0.3s;
+}
+
+@keyframes reveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  from {
+    transform: translateY(0) scale(1);
+  }
+
+  to {
+    transform: translateY(20px) scale(1.07);
+  }
+}
+
+@media (max-width: 700px) {
+  .page {
+    margin-top: 1.2rem;
+  }
+
+  .quiz-form {
+    grid-template-columns: 1fr;
+  }
+}

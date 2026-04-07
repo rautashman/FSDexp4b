@@ -1,0 +1,23 @@
+{
+  "name": "opentdb-express-quiz",
+  "version": "1.0.0",
+  "description": "Online quiz website using Express.js, Node.js, Axios, and OpenTDB",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "express",
+    "node",
+    "axios",
+    "quiz",
+    "opentdb"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.8.4",
+    "express": "^4.21.2"
+  }
+}
